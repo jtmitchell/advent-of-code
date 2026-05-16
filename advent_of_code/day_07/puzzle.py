@@ -45,7 +45,7 @@ def solve_pt1(data: Iterable[str]) -> int:
         room.add_line(line=line, line_num=line_num)
 
     beam_counter = room.activate_beam()
-    return beam_counter
+    return len(room.splits)
 
 
 def solve_pt2(data: Iterable[str]) -> int:

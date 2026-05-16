@@ -14,9 +14,13 @@ from .puzzle import load_data, solve_pt1, solve_pt2
 @pytest.mark.parametrize(
     "expected_result, filename, num_lines",  # noqa: PT006
     [
-        (1, "sample.txt", 2),
-        (3, "sample.txt", 3),
-        (3, "sample.txt", 4),
+        (0, "sample.txt", 2),
+        (1, "sample.txt", 3),
+        (3, "sample.txt", 5),
+        (6, "sample.txt", 7),
+        (9, "sample.txt", 9),
+        (13, "sample.txt", 11),
+        (16, "sample.txt", 13),
         (21, "sample.txt", None),
     ],
 )
@@ -31,7 +35,11 @@ def test_puzzle_pt1(expected_result, filename, num_lines) -> None:
     if num_lines is not None:
         data = list(data)[:num_lines]
 
-    context = pytest.raises(NotImplementedError) if expected_result is None else nullcontext()
+    context = (
+        pytest.raises(NotImplementedError)
+        if expected_result is None
+        else nullcontext()
+    )
     with context:
         result: int = solve_pt1(data)
 
@@ -53,7 +61,11 @@ def test_puzzle_pt2(expected_result, filename) -> None:
 
     data = load_data(datafile=input_file)
 
-    context = pytest.raises(NotImplementedError) if expected_result is None else nullcontext()
+    context = (
+        pytest.raises(NotImplementedError)
+        if expected_result is None
+        else nullcontext()
+    )
     with context:
         result: int = solve_pt2(data)
 
