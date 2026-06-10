@@ -35,11 +35,7 @@ def test_puzzle_pt1(expected_result, filename, num_lines) -> None:
     if num_lines is not None:
         data = list(data)[:num_lines]
 
-    context = (
-        pytest.raises(NotImplementedError)
-        if expected_result is None
-        else nullcontext()
-    )
+    context = pytest.raises(NotImplementedError) if expected_result is None else nullcontext()
     with context:
         result: int = solve_pt1(data)
 
@@ -61,11 +57,7 @@ def test_puzzle_pt2(expected_result, filename) -> None:
 
     data = load_data(datafile=input_file)
 
-    context = (
-        pytest.raises(NotImplementedError)
-        if expected_result is None
-        else nullcontext()
-    )
+    context = pytest.raises(NotImplementedError) if expected_result is None else nullcontext()
     with context:
         result: int = solve_pt2(data)
 
