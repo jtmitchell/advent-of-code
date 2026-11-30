@@ -35,7 +35,7 @@ def load_data(datafile: Path) -> Iterable[str]:
             yield line.strip()
 
 
-def solve_pt1(data: Iterable[str]) -> int:
+def solve_pt1_legacy(data: Iterable[str]) -> int:
     """
     Solve the part one puzzle.
     """
@@ -44,8 +44,51 @@ def solve_pt1(data: Iterable[str]) -> int:
     for line_num, line in enumerate(data):
         room.add_line(line=line, line_num=line_num)
 
-    beam_counter = room.activate_beam()
+    room.activate_beam()
     return len(room.splits)
+
+
+def solve_pt1(data: Iterable[str]) -> int:
+    """
+    Solve the part one puzzle using iterative beam simulation.
+    """
+    grid = list(data)
+    height = len(grid)
+    width = len(grid[0]) if height else 0
+
+    start: tuple[int, int] | None = None
+    splitters: set[tuple[int, int]] = set()
+
+    for y, row in enumerate(grid):
+        for x, ch in enumerate(row):
+            if ch == "S":
+                start = (x, y)
+            elif ch == "^":
+                splitters.add((x, y))
+
+    if start is None:
+        return 0
+
+    beam_starts: list[tuple[int, int]] = [start]
+    visited: set[tuple[int, int]] = {start}
+    splits: set[tuple[int, int]] = set()
+
+    while beam_starts:
+        x, y = beam_starts.pop()
+
+        y += 1
+        while y < height:
+            if (x, y) in splitters:
+                splits.add((x, y))
+                for dx in (-1, 1):
+                    nx = x + dx
+                    if 0 <= nx < width and (nx, y) not in visited:
+                        visited.add((nx, y))
+                        beam_starts.append((nx, y))
+                break
+            y += 1
+
+    return len(splits)
 
 
 def solve_pt2(data: Iterable[str]) -> int:
