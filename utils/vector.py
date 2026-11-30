@@ -2,11 +2,16 @@
 Definition of a Vector class.
 """
 
-from dataclasses import astuple, dataclass, fields
-from typing import Self
+from __future__ import annotations
+
+from dataclasses import astuple, dataclass
+from typing import TYPE_CHECKING, Self
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 
-@dataclass(unsafe_hash=True)
+@dataclass(frozen=True)
 class Vector:
     """
     Class for the X/Y position.
@@ -16,20 +21,22 @@ class Vector:
     y: int = 0
 
     def __add__(self, other: Self) -> Self:
-        return Vector(
-            *(getattr(self, dim.name) + getattr(other, dim.name) for dim in fields(self))
-        )
+        return type(self)(self.x + other.x, self.y + other.y)
 
     def __sub__(self, other: Self) -> Self:
-        return Vector(
-            *(getattr(self, dim.name) - getattr(other, dim.name) for dim in fields(self))
-        )
+        return type(self)(self.x - other.x, self.y - other.y)
 
-    def __mul__(self, other: Self) -> Self:
-        return Vector(*(getattr(self, dim.name) * other for dim in fields(self)))
+    def __mul__(self, other: Self) -> int:
+        """
+        Dot product.
+        """
+        return self.x * other.x + self.y * other.y
 
-    def __rmul__(self, other: Self) -> Self:
-        return self.__mul__(other)
+    def cross(self, other: Self) -> int:
+        """
+        Z component of the 2D cross product.
+        """
+        return self.x * other.y - self.y * other.x
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[int]:
         return iter(astuple(self))

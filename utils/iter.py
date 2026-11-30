@@ -1,17 +1,45 @@
-from collections.abc import Iterable, Iterator
+"""
+Iterator helper functions.
+"""
+
+from __future__ import annotations
+
 from itertools import islice, zip_longest
-from typing import TypeVar
+from typing import TYPE_CHECKING, Literal, TypeVar, overload
+
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Iterator
 
 _T = TypeVar("_T")
+_F = TypeVar("_F")
 
 
+@overload
 def grouper(
-    iterable: Iterable[_T], n: int, *, incomplete: str = "ignore", fillvalue=None
-) -> Iterator[tuple[_T, ...]]:
+    iterable: Iterable[_T],
+    n: int,
+    *,
+    incomplete: Literal["strict", "ignore"] = ...,
+) -> Iterator[tuple[_T, ...]]: ...
+@overload
+def grouper(
+    iterable: Iterable[_T],
+    n: int,
+    *,
+    incomplete: Literal["fill"],
+    fillvalue: _F = ...,
+) -> Iterator[tuple[_T | _F, ...]]: ...
+def grouper(
+    iterable: Iterable[_T],
+    n: int,
+    *,
+    incomplete: Literal["fill", "strict", "ignore"] = "ignore",
+    fillvalue: object = None,
+) -> Iterator[tuple[object, ...]]:
     """
     Collect data into non-overlapping fixed-length chunks or blocks.
     """
-    # grouper('ABCDEFG', 3, fillvalue='x') --> ABC DEF Gxx
+    # grouper('ABCDEFG', 3, incomplete='fill', fillvalue='x') --> ABC DEF Gxx
     # grouper('ABCDEFG', 3, incomplete='strict') --> ABC DEF ValueError
     # grouper('ABCDEFG', 3, incomplete='ignore') --> ABC DEF
     args = [iter(iterable)] * n
@@ -22,7 +50,8 @@ def grouper(
     if incomplete == "ignore":
         return zip(*args, strict=False)
 
-    raise ValueError("Expected fill, strict, or ignore")
+    msg = "Expected fill, strict, or ignore"
+    raise ValueError(msg)
 
 
 def pairwise(iterable: Iterable[_T], n: int) -> Iterator[tuple[_T, ...]]:

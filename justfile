@@ -4,10 +4,6 @@ set dotenv-load := true
 default:
     @just --list
 
-# Make virtual environment
-venv:
-    uv venv --python python3.12
-
 # Install python DEV dependancies
 install:
     uv sync
@@ -25,7 +21,7 @@ new_day:
 
 # Run pytest
 test day="":
-    uv run pytest advent_of_code/{{day}}
+    uv run pytest utils/ advent_of_code/{{day}}
 
 # Solve a puzzle
 solve +options="":
