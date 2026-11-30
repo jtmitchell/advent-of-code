@@ -8,7 +8,6 @@ dependencies = [
     "ruff==0.17.6",
     "pyupgrade",
     "pre-commit",
-    "pre-commit-uv",
     "cookiecutter",
     "pytest",
     "polars>=1.36.0",
