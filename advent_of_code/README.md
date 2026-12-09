@@ -3,3 +3,4 @@
 Code to solve the [2025 Advent of Code](https://adventofcode.com/2026) puzzles.
 
 ## Puzzles
+* [Day 1: Dusty Shed](./day_01/README.md)

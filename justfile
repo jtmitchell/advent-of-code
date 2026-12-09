@@ -23,6 +23,6 @@ new_day:
 test day="":
     uv run pytest utils/ advent_of_code/{{day}}
 
-# Solve a puzzle
+# Solve a puzzle. Specify the day (and optional part). Use --help for options
 solve +options="":
     uv run ./puzzles.py {{options}}
