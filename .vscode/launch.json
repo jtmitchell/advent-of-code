@@ -19,7 +19,7 @@
     {
       "id": "puzzleDay",
       "description": "Enter number of the puzzle",
-      "default": "day_01",
+      "default": "01",
       "type": "promptString"
     },
     {

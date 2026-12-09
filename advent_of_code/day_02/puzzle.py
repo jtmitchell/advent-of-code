@@ -9,6 +9,8 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
+
+WAYPOINTS = "roygbv"
 WAYPOINT_DISTANCE: dict[str, dict[str, int]] = {
     "r": {"r": 6, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5},
     "o": {"r": 5, "o": 6, "y": 1, "g": 2, "b": 3, "v": 4},
@@ -61,4 +63,10 @@ def solve_pt2(data: Iterable[str]) -> int:
     """
     Solve the part two puzzle.
     """
-    raise NotImplementedError()
+    new_program = ""
+    data = list(data)
+    for waypoint in "rvbgyo":
+        count = data.count(waypoint)
+        new_program = f"{new_program}{waypoint * count}"
+
+    return solve_pt1(list(new_program))
